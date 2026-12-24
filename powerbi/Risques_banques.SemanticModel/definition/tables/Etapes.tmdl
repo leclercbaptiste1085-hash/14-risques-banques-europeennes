@@ -1,0 +1,21 @@
+table Etapes
+	lineageTag: d8203c95-a5cc-5e96-8de3-435b5b1f48cb
+
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: fd08b6e1-9ad3-5578-8783-7007617a6e55
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+	column 'Étape'
+		dataType: string
+		lineageTag: 24bdd788-a508-53a1-831a-81aa9b4476f9
+		summarizeBy: none
+		sourceColumn: [Étape]
+		sortByColumn: Ordre
+
+	partition Etapes = calculated
+		mode: import
+		source =
+				DATATABLE ( "Ordre", INTEGER, "Étape", STRING, { { 1, "CET1 actuel" }, { 2, "Résultat annuel" }, { 3, "Habitat" }, { 4, "Conso." }, { 5, "PME" }, { 6, "Immo. pro." }, { 7, "États" }, { 8, "RWA" } } )

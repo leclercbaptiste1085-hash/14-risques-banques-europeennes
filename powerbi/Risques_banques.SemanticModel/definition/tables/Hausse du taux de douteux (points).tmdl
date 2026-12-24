@@ -1,0 +1,18 @@
+table 'Hausse du taux de douteux (points)'
+	lineageTag: 04837f70-d00f-5a42-a38b-4183831b6748
+
+	column 'Hausse du taux de douteux (points)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: e2269922-5b7c-5e16-b997-669fe0300660
+		summarizeBy: none
+		sourceColumn: [Hausse du taux de douteux (points)]
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Hausse du taux de douteux (points)' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 0, 10, 0.5 ), "Hausse du taux de douteux (points)", [Value] )

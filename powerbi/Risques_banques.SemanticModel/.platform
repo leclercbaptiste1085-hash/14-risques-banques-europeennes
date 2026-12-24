@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Risques_banques"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "112563f5-cbe8-50f5-915d-3c0e55a838c4"
+  }
+}

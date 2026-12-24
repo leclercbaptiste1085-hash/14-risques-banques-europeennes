@@ -1,0 +1,5 @@
+EVALUATE ROW("CET1",[Ratio CET1],"levier",[Ratio de levier],"npl",[Taux de douteux],"st2",[Part en stade 2],"couv",[Taux de couverture],"roe",[ROE annualisé],"coef",[Coefficient d'exploitation],"median",[CET1 médian],"ctrlRWA",[Contrôle RWA],"ctrlPont",[Contrôle pont],"n",[Contrôle échéances])
+---
+EVALUATE ROW("apres",[Ratio CET1 après choc],"pertes",[Perte totale],"sous10",[Banques sous 10 %],"rbe",[Résultat avant provisions],"souv",[Dette souveraine],"souvCET1",[Dette souveraine / CET1],"hhi",[Indice de concentration])
+---
+EVALUATE CALCULATETABLE(ROW("fr CET1",[Ratio CET1],"npl",[Taux de douteux],"apres",[Ratio CET1 après choc]),Banques[banque]="BNP Paribas")

@@ -1,0 +1,5 @@
+/// Exemple de sécurité au niveau des lignes : ne montre que les banques françaises.
+role 'Banques françaises'
+	modelPermission: read
+
+	tablePermission Banques = Banques[pays] = "France"

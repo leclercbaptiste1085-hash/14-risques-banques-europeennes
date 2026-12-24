@@ -1,0 +1,4 @@
+expression Dossier = "C:\portfolio\17-risques-banques-europeennes\powerbi\donnees\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f829f132-32cc-5dd3-9d0e-547da08229bc
+
+	annotation PBI_ResultType = Text

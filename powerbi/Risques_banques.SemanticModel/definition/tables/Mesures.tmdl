@@ -1,0 +1,579 @@
+table Mesures
+	lineageTag: fc4e1c3c-5001-55e7-8eeb-7598d174b798
+
+	/// Valeur du curseur « Hausse du taux de douteux (points) », 4 par défaut.
+	measure 'Hausse du taux de douteux (points) choisi' = SELECTEDVALUE ( 'Hausse du taux de douteux (points)'[Hausse du taux de douteux (points)], 4 )
+		formatString: 0.0
+		displayFolder: 0. Curseurs
+		lineageTag: caebbc2d-4a33-5db6-86d4-4a2d2da3d167
+
+	/// Valeur du curseur « Perte en cas de défaut (%) », 45 par défaut.
+	measure 'Perte en cas de défaut (%) choisi' = SELECTEDVALUE ( 'Perte en cas de défaut (%)'[Perte en cas de défaut (%)], 45 )
+		formatString: 0
+		displayFolder: 0. Curseurs
+		lineageTag: 659c1057-77ec-5117-9215-fd541ca76242
+
+	/// Valeur du curseur « Décote des dettes souveraines (%) », 5 par défaut.
+	measure 'Décote des dettes souveraines (%) choisi' = SELECTEDVALUE ( 'Décote des dettes souveraines (%)'[Décote des dettes souveraines (%)], 5 )
+		formatString: 0
+		displayFolder: 0. Curseurs
+		lineageTag: 8501202e-2fc5-586c-843f-1bd421c3995e
+
+	/// Valeur du curseur « Hausse des RWA (%) », 5 par défaut.
+	measure 'Hausse des RWA (%) choisi' = SELECTEDVALUE ( 'Hausse des RWA (%)'[Hausse des RWA (%)], 5 )
+		formatString: 0
+		displayFolder: 0. Curseurs
+		lineageTag: c43bbe33-09d5-516d-94d9-91703c5f07b6
+
+	/// Dernier trimestre visible dans le contexte de filtre.
+	measure 'Dernière date' = CALCULATE ( MAX ( Trimestres[date] ), REMOVEFILTERS ( Banques ) )
+		formatString: dd/mm/yyyy
+		displayFolder: 1. Base
+		lineageTag: 274ff6e8-66d8-585c-aa05-2062d0b157d7
+
+	/// Fonds propres durs, en milliards d'euros, au dernier trimestre visible.
+	measure CET1 =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[cet1] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 3d277248-b0b9-59f3-af43-a4ca9e20bbc7
+
+	/// Actifs pondérés par les risques, en milliards d'euros, au dernier trimestre visible.
+	measure RWA =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[rwa] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: e2490140-a0bf-57ea-887d-7842f9ff1d94
+
+	/// Tier 1 du ratio de levier, en milliards d'euros, au dernier trimestre visible.
+	measure 'Fonds propres Tier 1' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[tier1_levier] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: b8cb3526-cd86-5afa-8bf0-3faba759acf6
+
+	/// Dénominateur du ratio de levier, en milliards d'euros, au dernier trimestre visible.
+	measure 'Exposition levier' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[exposition_levier] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: fd4d700b-5aa3-569b-8afa-069b2a8ebaa6
+
+	/// Prêts et avances, valeur brute, en milliards d'euros, au dernier trimestre visible.
+	measure 'Encours de prêts' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[prets_encours] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: c2c3e9e7-a45f-5264-a4ae-3072e26b0c49
+
+	/// Prêts non performants, en milliards d'euros, au dernier trimestre visible.
+	measure 'Prêts douteux' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[prets_encours_npl] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: fc22b4ca-9605-5e7e-bd12-6d828fdf5852
+
+	/// Prêts dont le risque s'est nettement dégradé, en milliards d'euros, au dernier trimestre visible.
+	measure 'Prêts en stade 2' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[prets_encours_stade2] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: b57b3190-ade5-51af-9900-167f26182bec
+
+	/// Dépréciations sur prêts non performants, en milliards d'euros, au dernier trimestre visible.
+	measure 'Provisions sur douteux' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[couv_npl] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 45d30a3b-1dd8-5d86-b1a9-3fbf4d1413ef
+
+	/// Sûretés reçues sur prêts non performants, en milliards d'euros, au dernier trimestre visible.
+	measure 'Garanties sur douteux' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[garanties_npl] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 777df0c1-a709-571e-9d07-dd6d266f30cc
+
+	/// Montant cumulé depuis janvier, ramené à l'année.
+	measure 'Résultat net annualisé' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUMX ( Trimestres, Trimestres[resultat_net] * Trimestres[annualisation] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 7b05217d-b93a-562f-b111-3949a4e2d02c
+
+	/// Montant cumulé depuis janvier, ramené à l'année.
+	measure 'Produit net bancaire annualisé' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUMX ( Trimestres, Trimestres[pnb] * Trimestres[annualisation] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 284df5b6-eea8-5688-9ebb-20344bf62910
+
+	/// Montant cumulé depuis janvier, ramené à l'année.
+	measure 'Coût du risque annualisé' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUMX ( Trimestres, Trimestres[cout_du_risque] * Trimestres[annualisation] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 58d243bb-f626-535d-8cc1-9ab31bc5e6b9
+
+	/// Frais administratifs et amortissements, ramenés à l'année.
+	measure 'Frais de gestion annualisés' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUMX ( Trimestres, ( Trimestres[frais_admin] + Trimestres[amortissements] ) * Trimestres[annualisation] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 4330d32d-895d-520e-8f9c-42ff7989cc7b
+
+	/// Capitaux propres comptables.
+	measure 'Capitaux propres' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Trimestres[capitaux_propres] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 1. Base
+		lineageTag: 74d81555-23d7-5ae8-998f-c8a9f00d83d0
+
+	/// CET1 / RWA. Agrégé sur plusieurs banques, il est pondéré par leur taille.
+	measure 'Ratio CET1' = DIVIDE ( [CET1], [RWA] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: ac1f79e1-ac99-5b2b-a4c7-a57f10d87028
+
+	/// Tier 1 / exposition totale, minimum réglementaire de 3 %.
+	measure 'Ratio de levier' = DIVIDE ( [Fonds propres Tier 1], [Exposition levier] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: c5fcae88-c35c-5aec-a271-41831c2287cb
+
+	/// Prêts non performants / encours brut.
+	measure 'Taux de douteux' = DIVIDE ( [Prêts douteux], [Encours de prêts] )
+		formatString: 0.00 %
+		displayFolder: 2. Ratios
+		lineageTag: 462647f8-8665-5ec9-b5b8-4744f3408d1a
+
+	/// Signal avancé : prêts sains mais dégradés.
+	measure 'Part en stade 2' = DIVIDE ( [Prêts en stade 2], [Encours de prêts] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: 3faadedb-eea9-59fb-8148-c6b51d64a6a5
+
+	/// Part des douteux déjà provisionnée.
+	measure 'Taux de couverture' = DIVIDE ( [Provisions sur douteux], [Prêts douteux] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: 46aebbd4-1117-52d7-8bc0-0016b5801035
+
+	/// Douteux / (capitaux propres + provisions). Au-delà de 100 %, les douteux dépassent les réserves.
+	measure 'Texas ratio' = DIVIDE ( [Prêts douteux], [Capitaux propres] + [Provisions sur douteux] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: a7854f2b-7e5a-5d41-96b7-8e2898790f5d
+
+	/// Rentabilité des capitaux propres.
+	measure 'ROE annualisé' = DIVIDE ( [Résultat net annualisé], [Capitaux propres] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: 93a60007-6749-5fb8-8fa7-ac2ae03ec66f
+
+	/// Frais / produit net bancaire.
+	measure 'Coefficient d''exploitation' = DIVIDE ( [Frais de gestion annualisés], [Produit net bancaire annualisé] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: 16b13320-4acb-5aa2-8876-b31268faf034
+
+	/// RWA / exposition de levier : poids moyen du risque selon la banque.
+	measure 'Densité des RWA' = DIVIDE ( [RWA], [Exposition levier] )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: d7fb028c-0097-53f6-9d3d-b9a5d57693a0
+
+	/// Dotations annualisées pour 10 000 euros prêtés.
+	measure 'Coût du risque (pb)' = DIVIDE ( [Coût du risque annualisé], [Encours de prêts] ) * 10000
+		formatString: 0
+		displayFolder: 2. Ratios
+		lineageTag: c2ade7a2-a920-5a91-847f-995b698dbf5d
+
+	/// Médiane des 119 banques, insensible aux filtres de banque et de pays.
+	measure 'CET1 médian' =
+			VAR d = [Dernière date]
+			RETURN
+			    MEDIANX (
+			        CALCULATETABLE ( VALUES ( Banques[banque] ), ALL ( Banques ) ),
+			        CALCULATE ( [Ratio CET1], ALLEXCEPT ( Banques, Banques[banque] ), Dates[date] = d )
+			    )
+		formatString: 0.0 %
+		displayFolder: 2. Ratios
+		lineageTag: 9a0828e9-0e8f-523d-8986-d0aed2e5792d
+
+	/// Évolution du ratio CET1 depuis septembre 2024, en points.
+	measure 'Variation CET1 depuis le premier trimestre' =
+			VAR p = CALCULATE ( MIN ( Trimestres[date] ), REMOVEFILTERS ( Banques ) )
+			RETURN ( [Ratio CET1] - CALCULATE ( [Ratio CET1], Dates[date] = p ) ) * 100
+		formatString: +0.0 "pt";-0.0 "pt";0.0 "pt"
+		displayFolder: 2. Ratios
+		lineageTag: dbcd751e-c225-5db5-8000-5a446c87f2bc
+
+	/// Évolution du taux de douteux depuis septembre 2024, en points.
+	measure 'Variation douteux depuis le premier trimestre' =
+			VAR p = CALCULATE ( MIN ( Trimestres[date] ), REMOVEFILTERS ( Banques ) )
+			RETURN ( [Taux de douteux] - CALCULATE ( [Taux de douteux], Dates[date] = p ) ) * 100
+		formatString: +0.00 "pt";-0.00 "pt";0.00 "pt"
+		displayFolder: 2. Ratios
+		lineageTag: 85877cfb-41e7-5435-939e-8673521508e4
+
+	/// Ventile les RWA selon la table déconnectée Risques.
+	measure 'RWA par risque' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE (
+			    SWITCH (
+			        SELECTEDVALUE ( Risques[Ordre] ),
+			        1, SUM ( Trimestres[rwa_credit] ),
+			        2, SUM ( Trimestres[rwa_operationnel] ),
+			        3, SUM ( Trimestres[rwa_marche] ),
+			        4, SUM ( Trimestres[rwa_contrepartie] ),
+			        5, SUM ( Trimestres[rwa_cva] ),
+			        6, SUM ( Trimestres[rwa_titrisation] ),
+			        7, SUM ( Trimestres[rwa_autres] ),
+			        SUM ( Trimestres[rwa] )
+			    ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 3. RWA
+		lineageTag: 4829186a-9df3-52b7-9792-cd16a7b3d4ed
+
+	/// Poids de chaque risque dans le total.
+	measure 'Part des RWA' = DIVIDE ( [RWA par risque], [RWA] )
+		formatString: 0.0 %
+		displayFolder: 3. RWA
+		lineageTag: 7a3bccac-8154-57e3-b72b-0adf0a7db1df
+
+	/// Milliards d'euros, par portefeuille de prêts.
+	measure 'Encours portefeuille' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Portefeuilles[encours] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 4. Portefeuilles
+		lineageTag: ecfe4515-1672-54dc-91fc-37387ee08dcb
+
+	/// Milliards d'euros, par portefeuille de prêts.
+	measure 'Douteux portefeuille' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Portefeuilles[npl] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 4. Portefeuilles
+		lineageTag: d20311e9-d95d-517e-830b-b2dd9cdd20ac
+
+	/// Milliards d'euros, par portefeuille de prêts.
+	measure 'Stade 2 portefeuille' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Portefeuilles[stade2] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 4. Portefeuilles
+		lineageTag: f5899f70-9605-5315-9a7c-b1cd170e602c
+
+	/// Milliards d'euros, par portefeuille de prêts.
+	measure 'Provisions portefeuille' =
+			VAR d = [Dernière date]
+			RETURN CALCULATE ( SUM ( Portefeuilles[prov_npl] ), Dates[date] = d ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 4. Portefeuilles
+		lineageTag: a6140f0a-3b24-5704-af3b-9888681b26e7
+
+	/// Douteux / encours du portefeuille.
+	measure 'Taux de douteux portefeuille' = DIVIDE ( [Douteux portefeuille], [Encours portefeuille] )
+		formatString: 0.0 %
+		displayFolder: 4. Portefeuilles
+		lineageTag: 427487ac-2106-5029-a7d4-391bd8145d74
+
+	/// Part en stade 2 du portefeuille.
+	measure 'Stade 2 portefeuille %' = DIVIDE ( [Stade 2 portefeuille], [Encours portefeuille] )
+		formatString: 0.0 %
+		displayFolder: 4. Portefeuilles
+		lineageTag: 0c547ab2-20c1-5656-aeac-8ef253b13536
+
+	/// Douteux déjà provisionnés.
+	measure 'Couverture portefeuille' = DIVIDE ( [Provisions portefeuille], [Douteux portefeuille] )
+		formatString: 0.0 %
+		displayFolder: 4. Portefeuilles
+		lineageTag: 2afe4f93-28b8-5b1b-ac79-82cfbbbc2031
+
+	/// Prêts aux entreprises par secteur, juin 2025.
+	measure 'Encours sectoriel' = SUM ( Secteurs[encours] ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 4. Portefeuilles
+		lineageTag: d1963f06-1b8c-5f18-8e35-7df1941d136d
+
+	/// Taux de douteux du secteur.
+	measure 'Douteux sectoriel' = DIVIDE ( SUM ( Secteurs[npl] ), SUM ( Secteurs[encours] ) )
+		formatString: 0.0 %
+		displayFolder: 4. Portefeuilles
+		lineageTag: c398f03d-d10a-5dbb-a214-5d94f6a190b5
+
+	/// Poids du secteur dans les prêts aux entreprises.
+	measure 'Part du secteur' = DIVIDE ( [Encours sectoriel], CALCULATE ( [Encours sectoriel], ALLSELECTED ( Secteurs[secteur] ) ) )
+		formatString: 0.0 %
+		displayFolder: 4. Portefeuilles
+		lineageTag: 27199af7-9e3c-5a7f-a714-3d24178504aa
+
+	/// Exposition réglementaire par pays de contrepartie, juin 2025.
+	measure 'Exposition crédit' = SUM ( CreditPays[exposition] ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 5. Concentration
+		lineageTag: cf9d866a-bbb0-558a-b640-c31d11529d6b
+
+	/// RWA / exposition : prudence du calcul, par classe et par approche.
+	measure 'Poids de risque' = DIVIDE ( SUM ( CreditPays[rwa] ), SUM ( CreditPays[exposition] ) )
+		formatString: 0.0 %
+		displayFolder: 5. Concentration
+		lineageTag: 7c47a899-08bc-56bd-93a4-f6a6feccfcf0
+
+	/// Poids du pays de contrepartie.
+	measure 'Part du pays' = DIVIDE ( [Exposition crédit], CALCULATE ( [Exposition crédit], ALLSELECTED ( CreditPays[pays_contrepartie] ) ) )
+		formatString: 0.0 %
+		displayFolder: 5. Concentration
+		lineageTag: 3daeb12f-3926-57a8-b172-564bb54a7f7f
+
+	/// Indice de Herfindahl par pays, de 0 (dispersé) à 10 000 (un seul pays).
+	measure 'Indice de concentration' =
+			VAR total = [Exposition crédit]
+			RETURN SUMX ( VALUES ( CreditPays[pays_contrepartie] ), DIVIDE ( [Exposition crédit], total ) ^ 2 ) * 10000
+		formatString: #,0
+		displayFolder: 5. Concentration
+		lineageTag: 7df5e598-6e21-5076-b5aa-be0d67708274
+
+	/// Titres et prêts souverains au bilan, juin 2025.
+	measure 'Dette souveraine' = SUM ( Souverains[montant] ) / 1000
+		formatString: #,0 "Md€"
+		displayFolder: 5. Concentration
+		lineageTag: 73b4112b-dc8e-5a99-9597-7e0e1f312d33
+
+	/// Mesure le lien entre la banque et les États.
+	measure 'Dette souveraine / CET1' = DIVIDE ( [Dette souveraine], [CET1] )
+		formatString: 0.0 %
+		displayFolder: 5. Concentration
+		lineageTag: 8cb8f662-a245-5a50-95b3-224c7932d370
+
+	/// Part longue, la plus sensible aux taux.
+	measure 'Dette souveraine à plus de 5 ans' = DIVIDE ( CALCULATE ( [Dette souveraine], Souverains[ordre_echeance] >= 6 ), [Dette souveraine] )
+		formatString: 0.0 %
+		displayFolder: 5. Concentration
+		lineageTag: 58b4d0e3-22bf-5581-8cd5-551ae40fed38
+
+	/// Encours sain × hausse du taux de défaut × perte en cas de défaut.
+	measure 'Perte immobilier des ménages' =
+			VAR sain = CALCULATE ( [Encours portefeuille] - [Douteux portefeuille], KEEPFILTERS ( Portefeuilles[portefeuille] = "Crédit immobilier aux ménages" ) )
+			RETURN - sain * [Hausse du taux de douteux (points) choisi] / 100 * [Perte en cas de défaut (%) choisi] / 100
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: 59060b44-f4a3-5434-bce6-4a05e543e177
+
+	/// Encours sain × hausse du taux de défaut × perte en cas de défaut.
+	measure 'Perte consommation' =
+			VAR sain = CALCULATE ( [Encours portefeuille] - [Douteux portefeuille], KEEPFILTERS ( Portefeuilles[portefeuille] = "Crédit à la consommation" ) )
+			RETURN - sain * [Hausse du taux de douteux (points) choisi] / 100 * [Perte en cas de défaut (%) choisi] / 100
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: f9cd2a58-8f36-5f6d-bed6-b91f6c05730f
+
+	/// Encours sain × hausse du taux de défaut × perte en cas de défaut.
+	measure 'Perte PME' =
+			VAR sain = CALCULATE ( [Encours portefeuille] - [Douteux portefeuille], KEEPFILTERS ( Portefeuilles[portefeuille] = "PME" ) )
+			RETURN - sain * [Hausse du taux de douteux (points) choisi] / 100 * [Perte en cas de défaut (%) choisi] / 100
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: 430eb057-2d1f-5016-ae85-c8eef4ad3b2c
+
+	/// Encours sain × hausse du taux de défaut × perte en cas de défaut.
+	measure 'Perte immobilier commercial' =
+			VAR sain = CALCULATE ( [Encours portefeuille] - [Douteux portefeuille], KEEPFILTERS ( Portefeuilles[portefeuille] = "Immobilier commercial" ) )
+			RETURN - sain * [Hausse du taux de douteux (points) choisi] / 100 * [Perte en cas de défaut (%) choisi] / 100
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: f8d451d6-151b-5652-a07c-0fa8199b7ba0
+
+	/// Dette souveraine × décote, comme si tout était évalué au marché.
+	measure 'Perte souveraine' = - [Dette souveraine] * [Décote des dettes souveraines (%) choisi] / 100
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: 3115c0b7-e1a7-5a54-ac72-ba6ce3b17ca7
+
+	/// Première ligne de défense : une année de résultat brut d'exploitation.
+	measure 'Résultat avant provisions' = [Produit net bancaire annualisé] - [Frais de gestion annualisés]
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: a7c32866-c7bd-5474-abb0-7c24cdf64bd1
+
+	/// Somme des cinq pertes, avant résultat.
+	measure 'Perte totale' = [Perte immobilier des ménages] + [Perte consommation] + [Perte PME] + [Perte immobilier commercial] + [Perte souveraine]
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: 6defbea9-46d3-50f8-bfdc-43f136779940
+
+	/// Fonds propres durs après absorption des pertes, avant impôt et dividendes.
+	measure 'CET1 après choc' = [CET1] + [Résultat avant provisions] + [Perte totale]
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: 923192e7-3923-5f8e-a2f8-9faa2c88c581
+
+	/// Les notations se dégradent, donc les RWA montent.
+	measure 'RWA après choc' = [RWA] * ( 1 + [Hausse des RWA (%) choisi] / 100 )
+		formatString: #,0 "Md€"
+		displayFolder: 6. Test de résistance
+		lineageTag: cbbe942a-1cd1-594b-b179-63cf047d205d
+
+	/// Ratio de solvabilité à l'issue du scénario.
+	measure 'Ratio CET1 après choc' = DIVIDE ( [CET1 après choc], [RWA après choc] )
+		formatString: 0.0 %
+		displayFolder: 6. Test de résistance
+		lineageTag: 39e216f6-ef58-5e8a-9dbf-6952014c2089
+
+	/// Effet du scénario sur le ratio CET1.
+	measure 'Points perdus' = ( [Ratio CET1 après choc] - [Ratio CET1] ) * 100
+		formatString: +0.0 "pt";-0.0 "pt";0.0 "pt"
+		displayFolder: 6. Test de résistance
+		lineageTag: e337481a-8836-5334-bb73-199e4bba0072
+
+	/// Banques dont le ratio passe sous 10 %, ordre de grandeur des exigences totales. Hors banques de financement public, dont le bilan est presque entièrement souverain.
+	measure 'Banques sous 10 %' = COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( Banques[banque] ), KEEPFILTERS ( Banques[Modèle] = "Autres banques" ) ), NOT ISBLANK ( [Ratio CET1 après choc] ) && [Ratio CET1 après choc] < 0.10 ) ) + 0
+		formatString: 0
+		displayFolder: 6. Test de résistance
+		lineageTag: 5f3b7408-0bdd-57bd-9f7b-7cd2a7fae46d
+
+	/// Même ratio, sans les cinq banques qui prêtent aux collectivités.
+	measure 'Ratio après choc hors financement public' = CALCULATE ( [Ratio CET1 après choc], KEEPFILTERS ( Banques[Modèle] = "Autres banques" ) )
+		formatString: 0.0 %
+		displayFolder: 6. Test de résistance
+		lineageTag: 913a5923-8a4d-58c8-a74b-b0d93833d5ff
+
+	/// Contribution de chaque étape au ratio, en points. La somme des étapes redonne le ratio après choc.
+	measure 'Pont CET1 (points)' =
+			VAR base = [RWA]
+			VAR apres = [RWA après choc]
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( Etapes[Ordre] ),
+			        1, [Ratio CET1],
+			        2, DIVIDE ( [Résultat avant provisions], base ),
+			        3, DIVIDE ( [Perte immobilier des ménages], base ),
+			        4, DIVIDE ( [Perte consommation], base ),
+			        5, DIVIDE ( [Perte PME], base ),
+			        6, DIVIDE ( [Perte immobilier commercial], base ),
+			        7, DIVIDE ( [Perte souveraine], base ),
+			        8, DIVIDE ( [CET1 après choc], apres ) - DIVIDE ( [CET1 après choc], base ),
+			        [Ratio CET1 après choc]
+			    ) * 100
+		formatString: 0.0
+		displayFolder: 6. Test de résistance
+		lineageTag: 48667b95-1362-5057-99b2-f2f6ff75b2ee
+
+	/// Rouge sous 13 %, orange sous 16 %, vert au-delà.
+	measure 'Couleur CET1' = SWITCH ( TRUE (), ISBLANK ( [Ratio CET1] ), BLANK (), [Ratio CET1] < 0.13, "#F9D5D3", [Ratio CET1] < 0.16, "#FCE9C6", "#D3EFDA" )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 0e3e4d85-fcd9-5b7b-8725-5ca272027d62
+
+	/// Rouge au-delà de 4 %.
+	measure 'Couleur douteux' = SWITCH ( TRUE (), ISBLANK ( [Taux de douteux] ), BLANK (), [Taux de douteux] > 0.04, "#F9D5D3", [Taux de douteux] > 0.025, "#FCE9C6", "#D3EFDA" )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: fafc6da8-6cbe-5e81-8853-907a8a8727ac
+
+	/// Rouge sous 30 %.
+	measure 'Couleur couverture' = SWITCH ( TRUE (), ISBLANK ( [Taux de couverture] ), BLANK (), [Taux de couverture] < 0.30, "#F9D5D3", [Taux de couverture] < 0.45, "#FCE9C6", "#D3EFDA" )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: c9d9be3b-7f38-5c2a-ad0b-adbf0a7df53e
+
+	/// Rouge sous 8 %, orange sous 10 %.
+	measure 'Couleur après choc' = SWITCH ( TRUE (), ISBLANK ( [Ratio CET1 après choc] ), BLANK (), [Ratio CET1 après choc] < 0.08, "#C42B2C", [Ratio CET1 après choc] < 0.10, "#E08A1E", "#257DE0" )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 1cba0d0b-2674-58a3-8c27-d0acf328cf00
+
+	/// Met la France en évidence.
+	measure 'Couleur pays' = IF ( SELECTEDVALUE ( Banques[pays] ) = "France", "#F47230", "#257DE0" )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: fe44219f-b24e-5403-92ce-39f1cbff9b8c
+
+	/// Texte du périmètre filtré.
+	measure 'Périmètre' = IF ( HASONEVALUE ( Banques[banque] ), VALUES ( Banques[banque] ), IF ( HASONEVALUE ( Banques[pays] ), VALUES ( Banques[pays] ) & ", " & DISTINCTCOUNT ( Trimestres[lei] ) & " banques", DISTINCTCOUNT ( Trimestres[lei] ) & " banques de " & DISTINCTCOUNT ( Banques[pays] ) & " pays" ) )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: c26c9a3e-ec6c-5aed-baa9-5078bc9d7983
+
+	/// Phrase d'en-tête, recalculée selon les filtres.
+	measure 'Message synthèse' = [Périmètre] & " : ratio CET1 de " & FORMAT ( [Ratio CET1], "0.0 %" ) & ", taux de douteux de " & FORMAT ( [Taux de douteux], "0.0 %" ) & " dont " & FORMAT ( [Taux de couverture], "0 %" ) & " déjà provisionnés"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 99ec9cc3-59ca-58ef-9659-4400f8135617
+
+	/// Phrase d'en-tête.
+	measure 'Message crédit' = [Périmètre] & " : " & FORMAT ( [Part en stade 2], "0.0 %" ) & " des prêts sont en stade 2, premier signal de dégradation avant le défaut"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 3b74865d-fed9-5a94-92f0-75a44d326e34
+
+	/// Phrase d'en-tête.
+	measure 'Message concentration' = [Périmètre] & " : " & FORMAT ( [Dette souveraine], "#,0" ) & " Md€ de dette souveraine, soit " & FORMAT ( [Dette souveraine / CET1], "0 %" ) & " des fonds propres durs"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 1299cd2c-41a3-55df-8d15-2b4a9893fafa
+
+	/// Phrase d'en-tête.
+	measure 'Message choc' = "Le scénario fait passer le ratio CET1 de " & FORMAT ( [Ratio CET1], "0.0 %" ) & " à " & FORMAT ( [Ratio CET1 après choc], "0.0 %" ) & " ; " & [Banques sous 10 %] & " banques descendent sous 10 %"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 188f0c43-9ca0-51ac-a492-0b7a363281a2
+
+	measure 'Sous CET1' = "Médiane des banques " & FORMAT ( [CET1 médian], "0.0 %" )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: e667b6ab-455d-54a6-8ff1-1bb9bdce350b
+
+	measure 'Sous douteux' = FORMAT ( [Prêts douteux], "#,0" ) & " Md€, " & FORMAT ( [Variation douteux depuis le premier trimestre], "+0.00;-0.00" ) & " pt en 9 mois"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 07195b0c-f049-5cfd-9109-df5cb2ecb65e
+
+	measure 'Sous couverture' = FORMAT ( [Provisions sur douteux], "#,0" ) & " Md€ de provisions"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 0db40155-105d-5d90-8469-ee42d36e1c75
+
+	measure 'Sous ROE' = "Coefficient d'exploitation " & FORMAT ( [Coefficient d'exploitation], "0 %" )
+		displayFolder: 7. Couleurs et textes
+		lineageTag: dc13c752-e3d3-52d7-b5ac-69ff493e5e47
+
+	measure 'Sous stade 2' = FORMAT ( [Prêts en stade 2], "#,0" ) & " Md€ de prêts"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: e87e4a26-9985-5a4c-99b0-a49538d641a9
+
+	measure 'Sous choc' = FORMAT ( [Points perdus], "+0.0;-0.0" ) & " pt par rapport à aujourd'hui"
+		displayFolder: 7. Couleurs et textes
+		lineageTag: 14bda216-8d8a-5599-85bb-a58645047948
+
+	/// Doit valoir zéro : la ventilation redonne le total.
+	measure 'Contrôle RWA' = SUMX ( Risques, [RWA par risque] ) - [RWA]
+		formatString: 0.000
+		displayFolder: 8. Contrôles
+		lineageTag: 3a26058a-5f97-5c2d-8667-8b4dfc821c13
+
+	/// Doit valoir zéro : les étapes redonnent le ratio après choc.
+	measure 'Contrôle pont' = SUMX ( Etapes, [Pont CET1 (points)] ) - [Ratio CET1 après choc] * 100
+		formatString: 0.000
+		displayFolder: 8. Contrôles
+		lineageTag: e407b4d6-e4a1-50bb-a4f8-d9680d90e617
+
+	/// Nombre de banques chargées, 119 attendues.
+	measure 'Contrôle échéances' = DISTINCTCOUNT ( Trimestres[lei] )
+		formatString: 0
+		displayFolder: 8. Contrôles
+		lineageTag: f466f8eb-17e7-56dc-bb48-62c2c5972cbf
+
+	column Clé
+		dataType: int64
+		isHidden
+		lineageTag: e9340049-9175-5215-8161-df8203c882af
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Mesures = calculated
+		mode: import
+		source = { 1 }

@@ -1,0 +1,18 @@
+table 'Hausse des RWA (%)'
+	lineageTag: 5a2ecf0e-72b8-5257-b019-49a7b1b27534
+
+	column 'Hausse des RWA (%)'
+		dataType: double
+		formatString: 0
+		lineageTag: 2036ce1b-ed3c-5b8e-8d82-adc1ea792c50
+		summarizeBy: none
+		sourceColumn: [Hausse des RWA (%)]
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Hausse des RWA (%)' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 0, 20, 1 ), "Hausse des RWA (%)", [Value] )

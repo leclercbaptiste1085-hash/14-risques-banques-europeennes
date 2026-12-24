@@ -1,0 +1,34 @@
+table Dates
+	lineageTag: 913d6c9c-7cc9-5574-8098-fa99964c25ba
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 05a71657-4639-5eaa-bf9f-860f9df3b0f4
+		summarizeBy: none
+		sourceColumn: [date]
+
+	column Trimestre
+		dataType: string
+		lineageTag: 7268dd46-2996-56c0-addd-f44d6affb137
+		summarizeBy: none
+		sourceColumn: [Trimestre]
+		sortByColumn: Ordre
+
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: 34a4faec-9419-5569-8c86-4c081fee1f15
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+	partition Dates = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    DISTINCT ( Trimestres[date] ),
+				    "date", Trimestres[date],
+				    "Trimestre", "T" & QUARTER ( Trimestres[date] ) & " " & YEAR ( Trimestres[date] ),
+				    "Ordre", YEAR ( Trimestres[date] ) * 10 + QUARTER ( Trimestres[date] )
+				)

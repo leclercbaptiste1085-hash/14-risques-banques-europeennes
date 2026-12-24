@@ -1,0 +1,27 @@
+relationship 6125f8dd-06b5-5cfe-9e34-ade4768e903c
+	fromColumn: Trimestres.lei
+	toColumn: Banques.lei
+
+relationship bda5ee2b-cabc-5965-a08e-66cb924e6c32
+	fromColumn: Portefeuilles.lei
+	toColumn: Banques.lei
+
+relationship 292fd29e-aeeb-5783-8de0-75f1bbd59ae3
+	fromColumn: CreditPays.lei
+	toColumn: Banques.lei
+
+relationship 91b86f2d-c8d3-5ca0-a087-a140260cc0a7
+	fromColumn: Secteurs.lei
+	toColumn: Banques.lei
+
+relationship b22bfb9d-522f-557e-a389-59c4adb89908
+	fromColumn: Souverains.lei
+	toColumn: Banques.lei
+
+relationship 908ece2c-4f17-5841-aaed-aee6dff5c605
+	fromColumn: Trimestres.date
+	toColumn: Dates.date
+
+relationship 215a0d80-b48b-540f-9e00-aa53c75ff30e
+	fromColumn: Portefeuilles.date
+	toColumn: Dates.date

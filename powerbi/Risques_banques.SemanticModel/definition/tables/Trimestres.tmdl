@@ -1,0 +1,265 @@
+table Trimestres
+	lineageTag: b0028cb4-eddc-540b-a46d-9071b1b57308
+
+	column lei
+		dataType: string
+		isHidden
+		lineageTag: 91d6cf12-6c17-5b63-8f8b-e19834336169
+		summarizeBy: none
+		sourceColumn: lei
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 1091fcf1-f426-5d05-a145-f5ac6f865fad
+		summarizeBy: none
+		sourceColumn: date
+
+	column amortissements
+		dataType: double
+		isHidden
+		lineageTag: 975b402f-0ec9-5616-b599-059120869c35
+		summarizeBy: none
+		sourceColumn: amortissements
+
+	column capitaux_propres
+		dataType: double
+		isHidden
+		lineageTag: d1a6ca4e-c8af-5c0d-acb8-c432f4bc2355
+		summarizeBy: none
+		sourceColumn: capitaux_propres
+
+	column cet1
+		dataType: double
+		isHidden
+		lineageTag: 1275b3cc-2ad6-592b-9d1e-356276071e54
+		summarizeBy: none
+		sourceColumn: cet1
+
+	column charges_interets
+		dataType: double
+		isHidden
+		lineageTag: 330b13a6-87b5-56c1-ba87-e15376cfbb80
+		summarizeBy: none
+		sourceColumn: charges_interets
+
+	column commissions
+		dataType: double
+		isHidden
+		lineageTag: d59ad7cf-74c6-58b3-b31e-60f71996eb05
+		summarizeBy: none
+		sourceColumn: commissions
+
+	column cout_du_risque
+		dataType: double
+		isHidden
+		lineageTag: 66c1aca3-0fcd-5262-ae3a-0922d8c36c9b
+		summarizeBy: none
+		sourceColumn: cout_du_risque
+
+	column exposition_levier
+		dataType: double
+		isHidden
+		lineageTag: eef01114-f364-5a0a-a443-ad9c9c1b05f2
+		summarizeBy: none
+		sourceColumn: exposition_levier
+
+	column fonds_propres
+		dataType: double
+		isHidden
+		lineageTag: 73d7b997-c218-5309-baa6-82f84e73a153
+		summarizeBy: none
+		sourceColumn: fonds_propres
+
+	column frais_admin
+		dataType: double
+		isHidden
+		lineageTag: f426c25c-578a-5a93-8440-af4d40ef539d
+		summarizeBy: none
+		sourceColumn: frais_admin
+
+	column pnb
+		dataType: double
+		isHidden
+		lineageTag: 092ee6e7-d352-545d-9f49-df15af671bde
+		summarizeBy: none
+		sourceColumn: pnb
+
+	column produits_interets
+		dataType: double
+		isHidden
+		lineageTag: 142bc1f8-e94f-50d1-ad89-d9bfaaf63414
+		summarizeBy: none
+		sourceColumn: produits_interets
+
+	column provisions
+		dataType: double
+		isHidden
+		lineageTag: 9ec49121-4368-5858-a7e4-14565a961875
+		summarizeBy: none
+		sourceColumn: provisions
+
+	column resultat_avant_impot
+		dataType: double
+		isHidden
+		lineageTag: 0558819f-3a89-5ecc-b18b-207258dc0b70
+		summarizeBy: none
+		sourceColumn: resultat_avant_impot
+
+	column resultat_net
+		dataType: double
+		isHidden
+		lineageTag: 40483810-7164-508f-ad79-834e078921e5
+		summarizeBy: none
+		sourceColumn: resultat_net
+
+	column rwa
+		dataType: double
+		isHidden
+		lineageTag: bc389661-9cce-50c3-a0ec-6884484dc481
+		summarizeBy: none
+		sourceColumn: rwa
+
+	column rwa_contrepartie
+		dataType: double
+		isHidden
+		lineageTag: 69528348-451d-587a-9303-00811b9febb1
+		summarizeBy: none
+		sourceColumn: rwa_contrepartie
+
+	column rwa_credit
+		dataType: double
+		isHidden
+		lineageTag: 473d6c12-a6cf-5583-8c0d-d0631dfe8dbe
+		summarizeBy: none
+		sourceColumn: rwa_credit
+
+	column rwa_cva
+		dataType: double
+		isHidden
+		lineageTag: b6d9fb9f-7879-500b-ae01-e09c96db3bd4
+		summarizeBy: none
+		sourceColumn: rwa_cva
+
+	column rwa_marche
+		dataType: double
+		isHidden
+		lineageTag: da5516a2-a97f-5bd0-adf5-0ce728b6aec1
+		summarizeBy: none
+		sourceColumn: rwa_marche
+
+	column rwa_operationnel
+		dataType: double
+		isHidden
+		lineageTag: 0e8d1a33-2f63-511f-8a24-506833a28e12
+		summarizeBy: none
+		sourceColumn: rwa_operationnel
+
+	column rwa_plancher
+		dataType: double
+		isHidden
+		lineageTag: 4f9df4c1-e136-5f42-9f49-ed954726025a
+		summarizeBy: none
+		sourceColumn: rwa_plancher
+
+	column rwa_titrisation
+		dataType: double
+		isHidden
+		lineageTag: f433159b-0457-52c8-9cf9-10aff88d415c
+		summarizeBy: none
+		sourceColumn: rwa_titrisation
+
+	column tier1
+		dataType: double
+		isHidden
+		lineageTag: 704bb44c-0b23-50c0-8588-73e43d39249a
+		summarizeBy: none
+		sourceColumn: tier1
+
+	column tier1_levier
+		dataType: double
+		isHidden
+		lineageTag: 034730a1-33e7-5465-8591-2a0442afc514
+		summarizeBy: none
+		sourceColumn: tier1_levier
+
+	column total_actif
+		dataType: double
+		isHidden
+		lineageTag: 933f99df-becb-523c-93c9-7d0f9985db82
+		summarizeBy: none
+		sourceColumn: total_actif
+
+	column prets_encours
+		dataType: double
+		isHidden
+		lineageTag: 8afb7cf3-e01e-5666-be36-23ce080237ac
+		summarizeBy: none
+		sourceColumn: prets_encours
+
+	column prets_encours_npl
+		dataType: double
+		isHidden
+		lineageTag: 944bd3af-a26d-592c-9370-3b471c0d285d
+		summarizeBy: none
+		sourceColumn: prets_encours_npl
+
+	column prets_encours_stade2
+		dataType: double
+		isHidden
+		lineageTag: 509904f3-31bd-5f1c-84d4-e73d4c68a107
+		summarizeBy: none
+		sourceColumn: prets_encours_stade2
+
+	column couv_npl
+		dataType: double
+		isHidden
+		lineageTag: 90b08f1c-f90f-5061-ad5e-2185d3b12562
+		summarizeBy: none
+		sourceColumn: couv_npl
+
+	column couv_sains
+		dataType: double
+		isHidden
+		lineageTag: f84193db-68e4-5e1f-82f0-59a5a9716103
+		summarizeBy: none
+		sourceColumn: couv_sains
+
+	column couv_stade2
+		dataType: double
+		isHidden
+		lineageTag: cda3605c-7fa5-5210-8ca4-3f3bb86ca4f8
+		summarizeBy: none
+		sourceColumn: couv_stade2
+
+	column garanties_npl
+		dataType: double
+		isHidden
+		lineageTag: a92a56d4-653f-56d7-aca1-4150a45f3c86
+		summarizeBy: none
+		sourceColumn: garanties_npl
+
+	column rwa_autres
+		dataType: double
+		isHidden
+		lineageTag: b5adbe0d-6b79-54f1-89c8-3ae30d22873a
+		summarizeBy: none
+		sourceColumn: rwa_autres
+
+	column annualisation
+		dataType: double
+		isHidden
+		lineageTag: 89ea8a52-ea8c-5db5-823b-ce4b723057d4
+		summarizeBy: none
+		sourceColumn: annualisation
+
+	partition Trimestres = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Dossier & "banque_trimestre.csv"), [Delimiter = ",", Columns = 36, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"lei", type text}, {"date", type date}, {"amortissements", type number}, {"capitaux_propres", type number}, {"cet1", type number}, {"charges_interets", type number}, {"commissions", type number}, {"cout_du_risque", type number}, {"exposition_levier", type number}, {"fonds_propres", type number}, {"frais_admin", type number}, {"pnb", type number}, {"produits_interets", type number}, {"provisions", type number}, {"resultat_avant_impot", type number}, {"resultat_net", type number}, {"rwa", type number}, {"rwa_contrepartie", type number}, {"rwa_credit", type number}, {"rwa_cva", type number}, {"rwa_marche", type number}, {"rwa_operationnel", type number}, {"rwa_plancher", type number}, {"rwa_titrisation", type number}, {"tier1", type number}, {"tier1_levier", type number}, {"total_actif", type number}, {"prets_encours", type number}, {"prets_encours_npl", type number}, {"prets_encours_stade2", type number}, {"couv_npl", type number}, {"couv_sains", type number}, {"couv_stade2", type number}, {"garanties_npl", type number}, {"rwa_autres", type number}, {"annualisation", type number}}, "en-US")
+				in
+				    Types

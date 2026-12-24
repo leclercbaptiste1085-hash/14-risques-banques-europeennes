@@ -1,0 +1,42 @@
+table Banques
+	lineageTag: b8e50fec-ac70-5e1f-beff-26a3252aa737
+
+	column lei
+		dataType: string
+		isHidden
+		lineageTag: d2f199b5-1fbb-59b5-9210-0013fc3ed1d7
+		summarizeBy: none
+		sourceColumn: lei
+
+	column banque
+		dataType: string
+		lineageTag: 626ca3ca-47c2-5963-a994-effd849f24a7
+		summarizeBy: none
+		sourceColumn: banque
+
+	column pays
+		dataType: string
+		lineageTag: 6ae5890e-e0c5-5227-8692-53ce4993b57d
+		summarizeBy: none
+		sourceColumn: pays
+
+	column code_pays
+		dataType: string
+		lineageTag: d2780deb-d986-5e18-b905-6c992d070fb0
+		summarizeBy: none
+		sourceColumn: code_pays
+
+	column 'Modèle' = IF ( Banques[banque] IN { "SFIL", "Kommuninvest", "NWB Bank", "BNG Bank", "MuniFin" }, "Financement public", "Autres banques" )
+		dataType: string
+		lineageTag: 4847e19b-895c-5bfb-854c-862477857fb2
+		summarizeBy: none
+
+	partition Banques = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Dossier & "banques.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"lei", type text}, {"banque", type text}, {"pays", type text}, {"code_pays", type text}}, "en-US")
+				in
+				    Types

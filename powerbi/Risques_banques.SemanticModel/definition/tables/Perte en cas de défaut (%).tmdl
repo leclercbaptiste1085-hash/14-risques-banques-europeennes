@@ -1,0 +1,18 @@
+table 'Perte en cas de défaut (%)'
+	lineageTag: 56c72d28-8663-5852-83df-3273f5e9333f
+
+	column 'Perte en cas de défaut (%)'
+		dataType: double
+		formatString: 0
+		lineageTag: 593e5a38-8572-5925-bdb0-ff04e183161e
+		summarizeBy: none
+		sourceColumn: [Perte en cas de défaut (%)]
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Perte en cas de défaut (%)' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 20, 70, 5 ), "Perte en cas de défaut (%)", [Value] )

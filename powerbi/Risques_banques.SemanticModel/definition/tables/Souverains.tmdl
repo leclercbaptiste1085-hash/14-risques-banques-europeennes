@@ -1,0 +1,46 @@
+table Souverains
+	lineageTag: 525b6edf-5cc4-5053-a261-1363d7b99e1d
+
+	column lei
+		dataType: string
+		isHidden
+		lineageTag: 68f18cc0-7d47-57ca-891c-31b5556899d4
+		summarizeBy: none
+		sourceColumn: lei
+
+	column emetteur
+		dataType: string
+		lineageTag: 95174a63-e45d-507d-abba-f239d1bf4ceb
+		summarizeBy: none
+		sourceColumn: emetteur
+
+	column ordre_echeance
+		dataType: int64
+		isHidden
+		lineageTag: 6dcfb8ca-36b8-5b11-8723-2a9c33235885
+		summarizeBy: none
+		sourceColumn: ordre_echeance
+
+	column echeance
+		dataType: string
+		lineageTag: bd3e2eff-c238-572b-81a7-1f1bb95e8dc3
+		summarizeBy: none
+		sourceColumn: echeance
+		sortByColumn: ordre_echeance
+
+	column montant
+		dataType: double
+		isHidden
+		lineageTag: bdc1ff9b-7df3-50e4-bbaf-b9d8a6c7ef10
+		summarizeBy: none
+		sourceColumn: montant
+
+	partition Souverains = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Dossier & "souverains.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"lei", type text}, {"emetteur", type text}, {"ordre_echeance", Int64.Type}, {"echeance", type text}, {"montant", type number}}, "en-US")
+				in
+				    Types

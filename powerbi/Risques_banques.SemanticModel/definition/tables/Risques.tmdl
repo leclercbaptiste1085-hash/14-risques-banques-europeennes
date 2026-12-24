@@ -1,0 +1,21 @@
+table Risques
+	lineageTag: e9e019a3-443f-593d-8b2e-309846c3db0b
+
+	column Ordre
+		dataType: int64
+		isHidden
+		lineageTag: 277c48f2-e4ce-56d8-bfd2-50d9e418010d
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+	column Risque
+		dataType: string
+		lineageTag: 95cd0693-bcec-5cb3-aaa4-10bc8234b5d8
+		summarizeBy: none
+		sourceColumn: [Risque]
+		sortByColumn: Ordre
+
+	partition Risques = calculated
+		mode: import
+		source =
+				DATATABLE ( "Ordre", INTEGER, "Risque", STRING, { { 1, "Crédit" }, { 2, "Opérationnel" }, { 3, "Marché" }, { 4, "Contrepartie" }, { 5, "CVA" }, { 6, "Titrisation" }, { 7, "Plancher et divers" } } )

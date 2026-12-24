@@ -1,0 +1,29 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Mesures
+ref table Banques
+ref table Trimestres
+ref table Portefeuilles
+ref table CreditPays
+ref table Secteurs
+ref table Souverains
+ref table Dates
+ref table Risques
+ref table Etapes
+ref table 'Hausse du taux de douteux (points)'
+ref table 'Perte en cas de défaut (%)'
+ref table 'Décote des dettes souveraines (%)'
+ref table 'Hausse des RWA (%)'
+
+ref role 'Banques françaises'

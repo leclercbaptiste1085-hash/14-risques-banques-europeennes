@@ -1,0 +1,18 @@
+table 'Décote des dettes souveraines (%)'
+	lineageTag: 8e156998-a67b-5f36-84cb-4583170ea0ea
+
+	column 'Décote des dettes souveraines (%)'
+		dataType: double
+		formatString: 0
+		lineageTag: dd75990b-5796-5adc-8b37-f09aa2b241a3
+		summarizeBy: none
+		sourceColumn: [Décote des dettes souveraines (%)]
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Décote des dettes souveraines (%)' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 0, 20, 1 ), "Décote des dettes souveraines (%)", [Value] )
