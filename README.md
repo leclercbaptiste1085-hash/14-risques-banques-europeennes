@@ -32,7 +32,7 @@ Quatre curseurs permettent de construire un scénario : hausse du taux de défau
 
 ![Test de résistance](images/page4.png)
 
-Le choc le plus coûteux vient des dettes d'État (2,0 points de ratio) et non des crédits (1,6 point au total). Deux banques, SBAB et Deutsche Pfandbriefbank, descendent sous 10 %. BNP Paribas reste à 11,1 % et la Société Générale à 12,2 %.
+Le choc le plus coûteux vient des dettes d'État (2,0 points de ratio) et non des crédits (1,7 point au total). Deux banques, SBAB et Deutsche Pfandbriefbank, descendent sous 10 %. BNP Paribas reste à 11,1 % et la Société Générale à 12,2 %.
 
 Cinq établissements de financement public, comme SFIL ou Kommuninvest, sont exclus du classement. Leur bilan est presque entièrement composé de créances sur des collectivités et des États, si bien qu'une décote uniforme leur ferait perdre plusieurs fois leur capital sans refléter leur risque réel.
 

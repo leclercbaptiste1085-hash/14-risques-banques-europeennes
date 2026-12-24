@@ -82,7 +82,6 @@ for nom, pf in [("immobilier des ménages", "Crédit immobilier aux ménages"), 
 m("Perte souveraine", "- [Dette souveraine] * [Décote des dettes souveraines (%) choisi] / 100", MD, S, "Dette souveraine × décote, comme si tout était évalué au marché.")
 m("Résultat avant provisions", "[Produit net bancaire annualisé] - [Frais de gestion annualisés]", MD, S, "Première ligne de défense : une année de résultat brut d'exploitation.")
 m("Perte totale", "[Perte immobilier des ménages] + [Perte consommation] + [Perte PME] + [Perte immobilier commercial] + [Perte souveraine]", MD, S, "Somme des cinq pertes, avant résultat.")
-m("Part de l'immobilier commercial et PME", "0.25", PCT, S, "Recouvrement supposé entre PME et immobilier commercial, retiré des pertes PME.")
 m("CET1 après choc", "[CET1] + [Résultat avant provisions] + [Perte totale]", MD, S, "Fonds propres durs après absorption des pertes, avant impôt et dividendes.")
 m("RWA après choc", "[RWA] * ( 1 + [Hausse des RWA (%) choisi] / 100 )", MD, S, "Les notations se dégradent, donc les RWA montent.")
 m("Ratio CET1 après choc", "DIVIDE ( [CET1 après choc], [RWA après choc] )", PCT, S, "Ratio de solvabilité à l'issue du scénario.")
@@ -124,7 +123,6 @@ m("Sous choc", 'FORMAT ( [Points perdus], "+0.0;-0.0" ) & " pt par rapport à au
 m("Contrôle RWA", "SUMX ( Risques, [RWA par risque] ) - [RWA]", "0.000", "8. Contrôles", "Doit valoir zéro : la ventilation redonne le total.")
 m("Contrôle pont", "SUMX ( Etapes, [Pont CET1 (points)] ) - [Ratio CET1 après choc] * 100", "0.000", "8. Contrôles", "Doit valoir zéro : les étapes redonnent le ratio après choc.")
 m("Contrôle échéances", "DISTINCTCOUNT ( Trimestres[lei] )", "0", "8. Contrôles", "Nombre de banques chargées, 119 attendues.")
-r.mes = [x for x in r.mes if x[0] != "Part de l'immobilier commercial et PME"]
 
 r.rail([("Banques[pays]", "Pays de la banque", {}), ("Banques[banque]", "Banque", {}), ("Dates[Trimestre]", "Trimestre", {"unique": True, "defaut": "T2 2025"})])
 
